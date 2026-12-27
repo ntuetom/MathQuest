@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathQuest｜給小學生的加減乘除冒險</title>
+<meta name="description" content="答對，就送出愛心。MathQuest 把加減乘除變成一場冒險，給 6 到 8 歲、正在學計算的孩子。2.0 即將在 App Store 推出。">
+<meta name="theme-color" content="#b9dcff">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ntuetom.github.io/MathQuest/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ntuetom.github.io/MathQuest/">
+<link rel="alternate" hreflang="en" href="https://ntuetom.github.io/MathQuest/en/">
+<link rel="alternate" hreflang="x-default" href="https://ntuetom.github.io/MathQuest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MathQuest">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://ntuetom.github.io/MathQuest/">
+<meta property="og:title" content="MathQuest｜給小學生的加減乘除冒險">
+<meta property="og:description" content="答對，就送出愛心。MathQuest 把加減乘除變成一場冒險，給 6 到 8 歲、正在學計算的孩子。2.0 即將在 App Store 推出。">
+<meta property="og:image" content="https://ntuetom.github.io/MathQuest/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/font/huninn-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top over">
+  <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="38" height="38">MathQuest</a>
+  <nav aria-label="主選單">
+    <a href="#map">去冒險</a>
+    <a href="#parents">給家長</a>
+    <a href="#faq">常見問題</a>
+  </nav>
+  <a class="lang" href="en/index.html" hreflang="en" lang="en">English</a>
+</header>
+
+<main id="main">
+<div class="hero" id="hero">
+<svg class="hills" viewBox="0 0 1280 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C190 70 380 120 560 150S980 20 1280 60V420H0Z" fill="#cfeac3"/><path d="M0 290C240 215 430 330 640 250S1040 120 1280 170V420H0Z" fill="#b4dda4"/></svg>
+<div class="sky cloud c1"></div>
+<div class="sky cloud c2"></div>
+<img class="sky balloon" src="assets/img/scenery_hot_air_balloon.webp" alt="" width="112" height="112">
+<div class="open">
+  <div class="home" aria-hidden="true">
+    <svg viewBox="0 0 240 240"><path d="M100 0C180 55 30 95 110 140S280 175 250 225" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/><path d="M100 0C180 55 30 95 110 140S280 175 250 225" fill="none" stroke="#ff8fa3" stroke-width="13" stroke-linecap="round"/></svg>
+    <img src="assets/img/home_house.webp" alt="" width="290" height="188">
+  </div>
+<div class="cols">
+  <h1>答對，<br>就送出愛心。</h1>
+  <p class="promise">沒有廣告，也不收集個人資料。</p>
+  <div class="play" role="group" aria-label="試玩一場小對戰">
+    <div class="stage">
+      <img class="bow" src="assets/img/scenery_rainbow.webp" alt="" width="250" height="250">
+      <img class="cat" id="cat" src="assets/img/mascot_thinking.webp" alt="" width="232" height="232">
+      <img class="buddy" id="buddy" src="assets/img/buddy_strawberry.webp" alt="" width="330" height="330">
+      <div class="weather" aria-hidden="true">
+        <svg class="rain" viewBox="0 0 100 92"><path d="M24 58a17 17 0 0 1 2-34 24 24 0 0 1 46-4 19 19 0 0 1 4 38Z" fill="#eef1f8" stroke="#8b6b62" stroke-width="4" stroke-linejoin="round"/><path d="m32 68-5 13M52 68l-5 16M72 68l-5 13" stroke="#6ea8e6" stroke-width="6" stroke-linecap="round"/></svg>
+        <svg class="sun" viewBox="0 0 100 92"><path d="M50 6v10M50 76v10M10 46h10M80 46h10M22 18l7 7M71 67l7 7M78 18l-7 7M29 67l-7 7" stroke="#e0a21a" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="46" r="20" fill="#ffd54f" stroke="#8b6b62" stroke-width="4"/></svg>
+      </div>
+      <p class="bub" id="bubble">心情不好…送我愛心吧！</p>
+      <div class="fly" id="fly" aria-hidden="true"></div>
+    </div>
+    <div class="card">
+      <div class="meter"><span>莓莓</span><div class="bar" id="mood" role="meter" aria-label="莓莓的心情" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><svg id="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z" fill="currentColor"/></svg></div>
+      <p class="q" id="question">8 + 5 = ?</p>
+      <div class="ans" id="answers" role="group" aria-label="四個答案選一個">
+        <button type="button">12</button>
+        <button type="button">15</button>
+        <button type="button">13</button>
+        <button type="button">3</button>
+      </div>
+      <div class="won" id="won" tabindex="-1" hidden>
+        <p>莓莓加入你的冒險了！</p>
+        <a class="btn" id="go" href="#map">出發去冒險</a>
+      </div>
+      <p class="sr" id="status" role="status"></p>
+      <noscript><p>打開 JavaScript，就能在這裡玩。</p></noscript>
+    </div>
+  </div>
+  <div class="txt">
+    <p class="say"><span>MathQuest 把加減乘除</span><span>變成一場冒險，</span><span>給 6 到 8 歲、</span><span>正在學計算的孩子。</span></p>
+    <!-- Release day: see README.md -->
+    <p class="soon">2.0 即將在 App Store 推出</p>
+  </div>
+</div>
+</div>
+<svg class="wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C330 100 560 8 860 40S1370 92 1600 34V100H0Z" fill="#fffafa"/></svg>
+</div>
+
+<section id="map" class="go">
+  <div class="wrap">
+    <h2><span>走吧，</span><span>去冒險！</span></h2>
+    <p class="lead"><span>30 關連成一條路：</span><span>加法、減法、乘法、除法，</span><span>最後是四種混在一起的綜合。</span></p>
+  </div>
+  <div class="view" id="view">
+      <svg id="world" viewBox="0 56 1600 584" text-anchor="middle" role="img" aria-label="小貓沿著一條曲折的路往前走，路上有棒棒糖樹、彩虹、果樹和城堡，路標寫著加、減、乘、除，最後一個四種都有。">
+      <path d="M0 330C180 210 330 300 520 250S900 150 1090 236 1420 190 1600 250V640H0Z" fill="#cde9f7"/>
+      <image href="assets/img/scenery_rainbow.webp" x="400" y="70" width="260" height="260"/>
+      <ellipse cx="1500" cy="640" rx="330" ry="330" fill="#c0dcf8"/>
+      <ellipse cx="1190" cy="660" rx="330" ry="372" fill="#c5edd2"/>
+      <ellipse cx="860" cy="680" rx="330" ry="330" fill="#ffdcb4"/>
+      <ellipse cx="520" cy="670" rx="340" ry="368" fill="#dccff3"/>
+      <ellipse cx="140" cy="660" rx="350" ry="330" fill="#ffd0da"/>
+      <image href="assets/img/scenery_lollipop_tree.webp" x="208" y="300" width="150" height="150"/>
+      <image href="assets/img/scenery_fruit_tree.webp" x="752" y="250" width="176" height="176"/>
+      <image href="assets/img/scenery_toy_castle.webp" x="1288" y="214" width="196" height="196"/>
+      <image href="assets/img/scenery_pinwheel.webp" x="1080" y="214" width="118" height="118"/>
+      <path d="M-40 548C120 470 190 590 340 528S500 352 640 398 770 556 930 500 1070 316 1220 352 1400 494 1660 392" fill="none" stroke="#fff" stroke-width="50"/>
+      <path id="road" d="M-40 548C120 470 190 590 340 528S500 352 640 398 770 556 930 500 1070 316 1220 352 1400 494 1660 392" fill="none" stroke="#ff8fa3" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 19"/>
+      <g transform="translate(118 418)"><path d="M0 0V74" stroke="#a5744f" stroke-width="11" stroke-linecap="round"/><rect x="-37" y="-52" width="74" height="64" rx="17" fill="#e8507a" stroke="#fff" stroke-width="5"/><text y="1" font-size="50" fill="#fff" stroke="#fff" stroke-width="2">+</text></g>
+      <g transform="translate(560 284)"><path d="M0 0V74" stroke="#a5744f" stroke-width="11" stroke-linecap="round"/><rect x="-37" y="-52" width="74" height="64" rx="17" fill="#8a68c2" stroke="#fff" stroke-width="5"/><text y="1" font-size="50" fill="#fff" stroke="#fff" stroke-width="2">−</text></g>
+      <g transform="translate(985 384)"><path d="M0 0V74" stroke="#a5744f" stroke-width="11" stroke-linecap="round"/><rect x="-37" y="-52" width="74" height="64" rx="17" fill="#e07b2c" stroke="#fff" stroke-width="5"/><text y="1" font-size="50" fill="#fff" stroke="#fff" stroke-width="2">×</text></g>
+      <g transform="translate(1246 238)"><path d="M0 0V74" stroke="#a5744f" stroke-width="11" stroke-linecap="round"/><rect x="-37" y="-52" width="74" height="64" rx="17" fill="#36a267" stroke="#fff" stroke-width="5"/><text y="1" font-size="50" fill="#fff" stroke="#fff" stroke-width="2">÷</text></g>
+      <g transform="translate(1552 262)"><path d="M0 0V74" stroke="#a5744f" stroke-width="11" stroke-linecap="round"/><rect x="-37" y="-52" width="74" height="64" rx="17" fill="#3b82c4" stroke="#fff" stroke-width="5"/><g font-size="33" fill="#fff" stroke="#fff" stroke-width="1.6"><text x="-15" y="-22">+</text><text x="15" y="-22">−</text><text x="-15" y="5">×</text><text x="15" y="5">÷</text></g></g>
+      <g class="stop lit" data-at="0.08" transform="translate(106 523)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.2" transform="translate(325 534)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.42" transform="translate(686 418)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.53" transform="translate(862 515)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.66" transform="translate(1069 402)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.77" transform="translate(1252 361)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <g class="stop" data-at="0.9" transform="translate(1481 435)"><circle r="19" fill="#fff"/><path transform="translate(-13 -12) scale(1.08)" d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z"/></g>
+      <image href="assets/img/scenery_candy_house.webp" x="356" y="384" width="132" height="132"/>
+      <image href="assets/img/scenery_mushroom.webp" x="700" y="452" width="118" height="118"/>
+      <g id="walker" transform="translate(178 537)"><image href="assets/img/mascot_celebrate.webp" x="-74" y="-128" width="148" height="148"/></g>
+      <path d="M0 600C260 548 470 640 800 604S1330 560 1600 612V642H0Z" fill="#5b4a9a"/>
+      </svg>
+  </div>
+</section>
+
+<section id="friends" class="dusk">
+  <div class="wrap">
+    <h2>下一個會是誰呢？</h2>
+    <p class="lead"><span>路上有 15 位夥伴，</span><span>每一位都在鬧彆扭。</span><span>送出愛心，</span><span>他們才肯露臉。</span></p>
+  </div>
+  <div class="party" role="img" aria-label="黃昏的山坡上，莓莓和幾位夥伴已經露臉了，後面還有一排看不清楚的影子，每個都頂著問號。">
+      <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+      <img class="moon float" src="assets/img/buddy_moon.webp" alt="" width="190" height="190">
+      <img class="puff float" src="assets/img/buddy_cloud.webp" alt="" width="190" height="190">
+      <div class="secret s1"><img src="assets/img/secret_1.webp" alt="" width="272" height="290"><b>?</b></div>
+      <div class="secret s2"><img src="assets/img/secret_2.webp" alt="" width="270" height="256"><b>?</b></div>
+      <div class="secret s3"><img src="assets/img/secret_3.webp" alt="" width="245" height="289"><b>?</b></div>
+      <div class="secret s5"><img src="assets/img/secret_5.webp" alt="" width="228" height="290"><b>?</b></div>
+      <div class="secret s6"><img src="assets/img/secret_6.webp" alt="" width="229" height="227"><b>?</b></div>
+      <div class="secret s7"><img src="assets/img/secret_7.webp" alt="" width="289" height="204"><b>?</b></div>
+      <svg class="ridge" aria-hidden="true" viewBox="0 0 1600 260" preserveAspectRatio="none"><path d="M0 120C220 30 430 60 640 104S1130 20 1600 96V260H0Z" fill="#2f2360"/></svg>
+      <img class="cup hop" aria-hidden="true" src="assets/img/buddy_cupcake.webp" alt="" width="190" height="190">
+      <img class="star-berry hop" aria-hidden="true" src="assets/img/buddy_strawberry.webp" alt="" width="320" height="320">
+  </div>
+  <svg class="wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C260 4 520 92 820 46S1290 14 1600 52V100H0Z" fill="#ffe08a"/></svg>
+</section>
+
+<section id="daily" class="day">
+  <div class="wrap">
+    <h2><span>每天玩一下，</span><span>就很棒。</span></h2>
+    <p class="lead"><span>每日挑戰只要 10 題，</span><span>60 秒衝刺只要一分鐘。</span></p>
+    <div class="duo">
+      <img class="hop" src="assets/img/home_daily.webp" alt="" aria-hidden="true" width="260" height="260">
+      <img class="tick hop" src="assets/img/home_sprint.webp" alt="" aria-hidden="true" width="260" height="260">
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C330 100 560 8 860 40S1370 92 1600 34V100H0Z" fill="#ffe6ec"/></svg>
+</section>
+
+<section id="parents" class="grow">
+  <div class="wrap">
+    <h2>孩子玩得開心，<br>你也看得見進步。</h2>
+    <p class="lead"><span>哪一項很穩、</span><span>哪一項可以多練，</span><span>家長專區會告訴你。</span></p>
+    <div class="gauges" id="gauges" role="img" aria-label="加、減、乘、除四顆愛心，裝得有多有少。">
+      
+      <svg viewBox="0 0 120 112"><clipPath id="in1"><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z"/></clipPath><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="#fff"/><g clip-path="url(#in1)"><path class="lvl" style="--y:14px" d="M-120 0Q-105 -9 -90 0T-60 0 -30 0 0 0 30 0 60 0 90 0 120 0V120H-120Z" fill="#ff8fa6"/></g><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="none" stroke="#e8507a" stroke-width="5"/><text x="60" y="73" text-anchor="middle" font-size="56" fill="#4b2f3a" stroke="#4b2f3a" stroke-width="2">+</text></svg>
+      <svg viewBox="0 0 120 112"><clipPath id="in2"><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z"/></clipPath><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="#fff"/><g clip-path="url(#in2)"><path class="lvl" style="--y:52px" d="M-120 0Q-105 -9 -90 0T-60 0 -30 0 0 0 30 0 60 0 90 0 120 0V120H-120Z" fill="#c3aceb"/></g><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="none" stroke="#8a68c2" stroke-width="5"/><text x="60" y="73" text-anchor="middle" font-size="56" fill="#4b2f3a" stroke="#4b2f3a" stroke-width="2">−</text></svg>
+      <svg viewBox="0 0 120 112"><clipPath id="in3"><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z"/></clipPath><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="#fff"/><g clip-path="url(#in3)"><path class="lvl" style="--y:30px" d="M-120 0Q-105 -9 -90 0T-60 0 -30 0 0 0 30 0 60 0 90 0 120 0V120H-120Z" fill="#ffbf80"/></g><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="none" stroke="#e07b2c" stroke-width="5"/><text x="60" y="73" text-anchor="middle" font-size="56" fill="#4b2f3a" stroke="#4b2f3a" stroke-width="2">×</text></svg>
+      <svg viewBox="0 0 120 112"><clipPath id="in4"><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z"/></clipPath><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="#fff"/><g clip-path="url(#in4)"><path class="lvl" style="--y:74px" d="M-120 0Q-105 -9 -90 0T-60 0 -30 0 0 0 30 0 60 0 90 0 120 0V120H-120Z" fill="#8fdcae"/></g><path d="M60 106C22 76 6 58 6 36A28 28 0 0 1 60 24A28 28 0 0 1 114 36C114 58 98 76 60 106Z" fill="none" stroke="#36a267" stroke-width="5"/><text x="60" y="73" text-anchor="middle" font-size="56" fill="#4b2f3a" stroke="#4b2f3a" stroke-width="2">÷</text></svg>
+    </div>
+    <p class="calm">沒有廣告，也不收集個人資料。</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C260 4 520 92 820 46S1290 14 1600 52V100H0Z" fill="#bfe2ff"/></svg>
+</section>
+
+<section id="plans" class="free">
+  <div class="sky cloud c3"></div>
+  <div class="sky cloud c4"></div>
+  <div class="wrap">
+    <h2><span>先免費玩，</span><span>喜歡再說。</span></h2>
+    <div class="pair">
+      <img class="float hop" src="assets/img/scenery_hot_air_balloon.webp" alt="" aria-hidden="true" width="300" height="300">
+      <div class="ticket">
+        <h3>免費版</h3>
+        <ul>
+          <li>第 1 章的 6 關</li>
+          <li>其他每一章的第 1 關</li>
+          <li>每日挑戰</li>
+          <li>加法的 60 秒衝刺</li>
+          <li>家長專區</li>
+        </ul>
+      </div>
+      <div class="ticket full">
+        <h3>完整版</h3>
+        <ul>
+          <li>全部 30 關，過一關開一關</li>
+          <li>全部 15 位夥伴</li>
+          <li>5 種 60 秒衝刺</li>
+        </ul>
+        <p><span>年訂閱</span><span>（第一次訂閱前 7 天免費）、</span><span>月訂閱，</span><span>或是一次買斷。</span><span>價格以 App Store 顯示為準。</span></p>
+      </div>
+    </div>
+    <p><a class="btn line" href="support.html#full-version">看詳細說明</a></p>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C330 100 560 8 860 40S1370 92 1600 34V100H0Z" fill="#fff"/></svg>
+</section>
+
+<section id="faq" class="ask">
+  <div class="wrap">
+    <h2>下載前想問的</h2>
+    <div class="few">
+      <div><h3>孩子會不小心買東西嗎？</h3><p>別擔心，要先過家長這一關。</p></div>
+      <div><h3>沒有網路也能玩嗎？</h3><p>可以，出門在外也能玩。</p></div>
+      <div><h3>iPad 也能玩嗎？</h3><p><span>可以。</span><span>iPhone 和 iPad 都行，</span><span>系統要 iOS 17 或</span> <span>iPadOS 17 以上。</span></p></div>
+    </div>
+    <p><a class="btn line" href="support.html">其他問題</a></p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>莓莓說，<br>App Store 見！</h2>
+    <p class="soon">2.0 即將在 App Store 推出</p>
+  </div>
+  <div class="bye" aria-hidden="true">
+    <svg class="ridge" viewBox="0 0 1600 260" preserveAspectRatio="none"><path d="M0 90C330 10 560 120 860 60S1330 10 1600 70V260H0Z" fill="#cfeac3"/></svg>
+    <img class="arch" src="assets/img/scenery_rainbow.webp" alt="" width="360" height="360">
+    <img class="wave-cat hop" src="assets/img/mascot_celebrate.webp" alt="" width="190" height="190">
+    <img class="bye-berry hop" src="assets/img/buddy_strawberry.webp" alt="" width="300" height="300">
+    <svg class="ridge front" viewBox="0 0 1600 260" preserveAspectRatio="none"><path d="M0 190C300 130 620 236 960 176S1400 150 1600 190V262H0Z" fill="#b4dda4"/></svg>
+  </div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <p>© 2026 Hungyi Wu</p>
+  <a href="privacy.html">隱私權政策</a>
+  <a href="support.html">支援</a>
+  <a href="en/index.html" hreflang="en" lang="en">English</a>
+  <a href="mailto:gongyingtom@gmail.com">gongyingtom@gmail.com</a>
+</div>
+</footer>
+
+<script type="application/json" id="battle-text">
+{
+ "start": "心情不好…送我愛心吧！",
+ "more": "再多送一點！",
+ "happy": "好開心，快好了！",
+ "won": "好開心！謝謝你！",
+ "wrong": "沒關係，等等再試一次！",
+ "right": "答對了！",
+ "catHappy": "assets/img/mascot_celebrate.webp"
+}
+</script>
+<script src="assets/home.js" defer></script>
+</body>
+</html>
