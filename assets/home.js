@@ -23,22 +23,27 @@
 
   var text = JSON.parse($("battle-text").textContent);
   var buddy = $("buddy"), cat = $("cat"), bubble = $("bubble"), fly = $("fly");
-  var question = $("question"), answers = $("answers"), won = $("won"), go = $("go");
+  var question = $("question"), answers = $("answers"), won = $("won");
   var bar = $("mood"), status = $("status");
   var buttons = Array.prototype.slice.call(answers.querySelectorAll("button"));
 
   var GOAL = 3;             // three right answers bring all the colours back
-  var hearts = 0, queue = [], busy = false;
+  var hearts = 0, queue = [], asked = null, busy = false;
 
+  function sum(a, b) { return { a: a, b: b, value: a + b, text: a + " + " + b + " = " }; }
+
+  // A new sum with an answer of its own: 5 + 8 right after "8 + 5 = 13" would only be copied
   function newQuestion() {
-    var a = pick(2, 9), b = pick(4, 9), v = a + b;
-    return { text: a + " + " + b + " = ?", value: v, near: [v - 1, v + 1, v + 2, v - 2, v + 10, Math.abs(a - b)] };
+    var q = sum(pick(2, 9), pick(4, 9));
+    return queue.concat(asked || []).some(function (other) { return other.value === q.value; }) ? newQuestion() : q;
   }
 
+  // As in the app, the wrong ones are what children typically get. The first has the same last digit where it can
+  // (a forgotten carry), or working out the ones would be enough.
   function choices(q) {
-    var list = [q.value];
-    shuffle(q.near.slice(0, 4)).concat(q.near.slice(4), [q.value + 4, q.value + 5]).forEach(function (n) {
-      if (list.length < 4 && n >= 0 && list.indexOf(n) < 0) list.push(n);
+    var v = q.value, list = [v];
+    [v - 10].concat(shuffle([v - 1, v + 1, Math.abs(q.a - q.b)]), [v + 2, v - 2]).forEach(function (n) {
+      if (list.length < 4 && n > 0 && list.indexOf(n) < 0) list.push(n);
     });
     return shuffle(list);
   }
@@ -53,9 +58,13 @@
 
   function say(line) { bubble.textContent = line; }
 
+  // What Berry says while a question waits: it goes with the mood
+  function line() { return hearts === 0 ? text.start : hearts / GOAL >= 0.5 ? text.happy : text.more; }
+
   function ask(spoken) {
-    var q = queue[0], list = q.choices || choices(q);
-    question.textContent = q.text;
+    var q = asked = queue[0], list = q.choices || choices(q);
+    say(line());
+    question.textContent = q.text + "?";
     buttons.forEach(function (button, i) {
       button.textContent = list[i];
       button.className = "";
@@ -91,37 +100,43 @@
     );
   }
 
-  function finish(byKeyboard) {
+  function finish() {
     cat.src = text.catHappy;
     say(text.won);
-    status.textContent = text.won + " " + text.joined;
+    status.textContent = text.won;
+    // the card keeps its size, so nothing below it moves
+    won.style.minHeight = question.offsetHeight + answers.offsetHeight + "px";
     question.hidden = answers.hidden = true;
     won.hidden = false;
-    if (byKeyboard) go.focus({ preventScroll: true });
+    // The button just used is gone, so a keyboard or a screen reader goes on from here
+    won.focus({ preventScroll: true });
   }
 
   function answer(button) {
     if (busy) return;
     busy = true;
     var q = queue.shift(), right = Number(button.textContent) === q.value;
-    var byKeyboard = button.matches(":focus-visible");
-    buttons.forEach(function (b) { b.setAttribute("aria-disabled", "true"); });
-    button.className = right ? "right" : "wrong";
+    question.textContent = q.text + q.value;
+    button.className = "wrong";
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-disabled", "true");
+      if (Number(b.textContent) === q.value) b.className = "right";
+    });
 
     if (right) {
       hearts++;
       sendHearts();
       mood();
       if (hearts === GOAL) {
-        setTimeout(function () { finish(byKeyboard); }, calm.matches ? 300 : 800);
+        setTimeout(finish, calm.matches ? 300 : 800);
         return;
       }
-      var line = hearts / GOAL >= 0.5 ? text.happy : text.more;
-      say(line);
-      setTimeout(function () { ask(text.right + " " + line); }, 1000);
+      say(line());
+      setTimeout(function () { ask(text.right + " " + line()); }, 1000);
     } else {
-      // as in the app: no penalty, and the question comes back later
-      queue.push(q);
+      // As in the app, the question comes back after two others. (There a wrong answer also costs a star.)
+      while (queue.length < 2) queue.push(newQuestion());
+      queue.splice(2, 0, q);
       say(text.wrong);
       if (!calm.matches && button.animate) {
         button.animate(
@@ -129,7 +144,7 @@
           { duration: 360 }
         );
       }
-      setTimeout(function () { ask(text.wrong); }, 1400);
+      setTimeout(function () { ask(q.text + q.value + ". " + text.wrong); }, 1900);
     }
   }
 
@@ -137,15 +152,10 @@
     button.addEventListener("click", function () { answer(button); });
   });
 
-  // The first question is already in the page; the script only adds the next two.
-  queue.push({
-    text: question.textContent, value: 13, near: [12, 15, 3, 14],
-    choices: buttons.map(function (b) { return b.textContent; })
-  });
-  while (queue.length < GOAL) {
-    var next = newQuestion();
-    if (!queue.some(function (q) { return q.text === next.text; })) queue.push(next);
-  }
+  // The first question, 8 + 5, is already in the page with its answers; the script only adds the next two.
+  queue.push(sum(8, 5));
+  queue[0].choices = buttons.map(function (b) { return b.textContent; });
+  while (queue.length < GOAL) queue.push(newQuestion());
   ask();
   (window.requestIdleCallback || setTimeout)(function () { new Image().src = text.catHappy; });
 
@@ -153,15 +163,20 @@
 
   var view = $("view"), world = $("world"), road = $("road"), walker = $("walker");
   var stops = Array.prototype.slice.call(document.querySelectorAll(".stop"));
-  var waiting = false;
+  var waiting = false, leaving = 0;
 
-  function walk() {
+  function walk(now) {
     waiting = false;
     var box = view.getBoundingClientRect(), tall = window.innerHeight;
     if (box.bottom < -80 || box.top > tall + 80) return;
     // from the moment the picture's middle comes up the screen until it is about to leave at the top
     var part = (tall * 0.95 - (box.top + box.height / 2)) / (tall * 0.75);
     part = Math.max(0.06, Math.min(0.94, part));
+    if (leaving) {
+      var gone = Math.max(0, Math.min(1, (now - leaving) / 2600));
+      part = 0.06 + (part - 0.06) * gone * gone * (3 - 2 * gone);
+      if (gone < 1) soon(); else leaving = 0;
+    }
     var at = road.getPointAtLength(road.getTotalLength() * part);
     walker.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ")");
     stops.forEach(function (stop) { stop.classList.toggle("lit", Number(stop.dataset.at) <= part); });
@@ -176,10 +191,18 @@
     window.requestAnimationFrame(walk);
   }
 
+  // A link to the map: the cat sets off from the first sign and catches up with the page
+  function setOff() {
+    leaving = window.performance.now() + 700;
+    soon();
+  }
+
   if (!calm.matches && road.getPointAtLength) {
+    view.classList.add("led");
     window.addEventListener("scroll", soon, { passive: true });
     window.addEventListener("resize", soon);
-    soon();
+    document.querySelectorAll('a[href="#map"]').forEach(function (link) { link.addEventListener("click", setOff); });
+    if (window.location.hash === "#map") setOff(); else soon();
   }
 
   // ---------- hearts for parents fill up when they come into view ----------
@@ -193,6 +216,12 @@
       seen.disconnect();
     }, { threshold: 0.4 });
     seen.observe(gauges);
+
+    // Pictures move for a moment whenever they come into view
+    var moving = new IntersectionObserver(function (list) {
+      list.forEach(function (entry) { entry.target.classList.toggle("seen", entry.isIntersecting); });
+    });
+    document.querySelectorAll(".float, .star, .tick").forEach(function (picture) { moving.observe(picture); });
   }
 
   // ---------- a tap makes a picture hop ----------
@@ -201,7 +230,7 @@
     picture.addEventListener("click", function () {
       if (calm.matches || !picture.animate) return;
       picture.animate(
-        [{ translate: "0 0" }, { translate: "0 -22px", offset: 0.4 }, { translate: "0 0", offset: 0.75 }, { translate: "0 -7px", offset: 0.87 }, { translate: "0 0" }],
+        [[0, 0], [0.4, -22], [0.75, 0], [0.87, -7], [1, 0]].map(function (at) { return { offset: at[0], transform: "translateY(" + at[1] + "px)" }; }),
         { duration: 520, easing: "ease-out" }
       );
     });
